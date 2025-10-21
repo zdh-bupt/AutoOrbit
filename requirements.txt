@@ -1,0 +1,10 @@
+pandas
+numpy
+torch
+matplotlib
+neuraloperator
+wandb
+PyYAML
+scikit-learn
+astropy
+poliastro

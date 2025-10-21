@@ -1,0 +1,94 @@
+# preprocessing configuration
+preprocess:
+  phy_channels: ['ECI_X','ECI_Y','ECI_Z','ECI_VX','ECI_VY','ECI_VZ']
+  time_column: 'UTC'
+
+# dataset loading and sequence settings
+dataset:
+  input_size: 8640
+  target_size: 60
+  gap: 0
+  norm: 'standard'
+  step: 1
+
+random_seed: 42
+batch_size: 128
+num_workers: 4
+
+# model architecture configuration
+model:
+  name: 'FNO1d'
+  n_modes: 8
+  in_channels: 6
+  out_channels: 6
+  hidden_channels: 256
+  n_layers: 4
+  input_length: 8640
+  output_length: 60
+  enable_maneuver_correction: false
+  maneuver_config:
+    res_data_file: "example.csv"
+    man_data_file: "s1a.man"
+
+# training hyperparameters
+learning_rate: 1e-3
+decay_factor: 0.97
+epochs: 10
+
+# physics-aware loss configuration
+physics_loss:
+  data_loss_weight: 1.0
+  physics_loss_weight: 0.1
+  physics_loss_start_epoch: 1
+  physics_loss_start_batch: 500
+  physics_sample_points_per_sequence: 2
+
+# physical model configuration
+Phy_params:
+  satellite_mass: 2158.777
+  satellite_area: 20.395
+  include_drag: True
+  include_third_body: True
+
+# experiment logging and checkpointing
+checkpoint_dir: "checkpoints/autoregressive"
+wandb_project: "autoregressive-orbit-prediction"
+
+# time-based temporal split
+temporal_split:
+  data_file: "example.csv"
+  train_months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+  val_month: 11
+  test_month: 12
+  description: "Temporal split: train=Jan-Oct, val=Nov, test=Dec"
+
+# training strategy and description
+training_strategy:
+  mode: "autoregressive"
+  input_description: "8640-step historical orbit window (~24h)"
+  output_description: "60-step future prediction (~10 min)"
+  loss_strategy: "shift_loss + physics_constraint"
+  physics_sampling: "sample 2 points within 60-step horizon"
+  data_split: "time-based split for 2024 data"
+  normalization: "normalization based on training data"
+
+# maneuver correction runtime behavior
+maneuver_correction:
+  enable_in_training: false
+  enable_in_inference: true
+  data_files:
+    quality_file: "example.csv"
+    maneuver_file: "s1a.man"
+  correction_method: "simplified_six_elements"
+  robustness:
+    enable_dual_threshold: true
+    position_safety_factor: 0.8
+    velocity_safety_factor: 0.9
+  performance:
+    enable_preload: true
+    enable_batch_processing: true
+    cpu_fallback: true
+  debug:
+    enable_timing: false
+    verbose_logging: false
+    save_correction_stats: true
