@@ -1,6 +1,6 @@
 # AutoOrbit
 
-This repository is created to accompany our SIGMOD 2026 submission. It documents the full implementation of AutoOrbit and provides a breakdown of all core source modules, as listed below.
+This repository is created to accompany our ICDE 2026 submission. It documents the full implementation of AutoOrbit and provides a breakdown of all core source modules, as listed below.
 
 ---
 
