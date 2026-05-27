@@ -27,10 +27,9 @@ utilization with stable power and thermal behavior.
 
 ## Architecture
 
-<!-- TODO: add architecture figure -->
-<!-- <div align="center"> -->
-<!-- <img src="assets/architecture.png" width="1400"> -->
-<!-- </div> -->
+<div align="center"> 
+<img src="img/architecture.png" width="1400"> 
+</div> 
 
 The framework consists of four components:
 
