@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+
+# Virtual environments
+.venv/
+venv/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Project artifacts
+checkpoints/
+wandb/
+*.pt
+*.pth
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment
+.env

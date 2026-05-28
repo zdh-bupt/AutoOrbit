@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "autoorbit"
+version = "0.1.0"
+description = "Physics-aware orbit residual prediction with maneuver correction."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "pandas",
+    "numpy",
+    "torch",
+    "matplotlib",
+    "neuraloperator",
+    "wandb",
+    "PyYAML",
+    "scikit-learn",
+    "astropy",
+    "poliastro",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
